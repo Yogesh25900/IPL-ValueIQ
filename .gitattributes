@@ -1,0 +1,20 @@
+# Normalise line endings on checkin, leave working copies native.
+* text=auto
+
+# Source
+*.py      text diff=python
+*.js      text
+*.jsx     text
+*.css     text
+*.html    text
+*.json    text
+*.md      text
+*.csv     text
+*.svg     text
+*.bat     text eol=crlf
+
+# Binary artefacts - never diff or normalise these.
+*.png     binary
+*.joblib  binary
+*.zip     binary
+*.docx    binary

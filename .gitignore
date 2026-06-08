@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# Thesis writing
+# The dissertation document and its build tooling are tracked separately from
+# the code. Large .docx files churn badly in git and are not part of the
+# reproducible pipeline.
+# ---------------------------------------------------------------------------
+thesis/
+
+# ---------------------------------------------------------------------------
+# Raw data
+# The Cricsheet ball-by-ball dump is ~90 MB across 2,488 CSVs and is freely
+# re-downloadable. See README.md for the download step. Only the small auction
+# files and the derived data/processed/ tables are tracked.
+# ---------------------------------------------------------------------------
+data/cricsheet_ipl/
+data/ipl_csv2.zip
+*.zip
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# ---------------------------------------------------------------------------
+# Node / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Secrets and local config
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# OS and editor noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.sln
+*.swp
