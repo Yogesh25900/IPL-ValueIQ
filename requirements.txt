@@ -1,0 +1,16 @@
+# Python dependencies for the IPL auction value prediction project.
+# Pinned to the versions the pipeline was built and verified with (Python 3.10).
+# Install with:  pip install -r requirements.txt
+
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+shap==0.49.1
+matplotlib==3.10.8
+seaborn==0.13.2
+joblib==1.5.3
+
+# Dashboard backend (Flask API in backend/app.py)
+Flask==3.1.3
+flask-cors==6.0.2
