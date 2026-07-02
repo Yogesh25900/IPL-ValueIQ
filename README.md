@@ -75,3 +75,26 @@ python scripts/03_explore_auction.py       # profile the raw auction files
 python scripts/04_clean_auction.py         # normalise names, roles, prices
 python scripts/05_match_names.py           # join auction names to Cricsheet
 ```
+
+## Exploratory analysis
+
+`scripts/06_eda.py` builds `eda/eda_dataset.csv` and writes eight figures into
+`eda/`, each with a short `.md` note explaining what it shows.
+
+The dataset is built **leakage-safe**: a row describing the 2023 auction only
+carries statistics from seasons before 2023. A model that could see the season a
+player was bought for would be scoring itself on information no bidder had.
+
+What the charts establish:
+
+- Auction prices are heavily right-skewed, and a log transform fixes it. That
+  is the justification for modelling `log(price)` rather than price.
+- Role and origin both shift the price distribution, which is what makes the
+  RQ2 fairness audit necessary rather than decorative.
+- Prices move year to year, and mega-auctions look different from mini-auctions.
+  That rules out a random train/test split in favour of a temporal one.
+- Prior-season output correlates with price, so there is real signal to model.
+
+```bash
+python scripts/06_eda.py
+```
