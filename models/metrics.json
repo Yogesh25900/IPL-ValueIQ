@@ -1,0 +1,10 @@
+{
+  "test_mae_cr": 3.979,
+  "test_rmse_cr": 6.237,
+  "test_r2_log": 0.309,
+  "test_r2_cr": -0.005,
+  "within2cr_pct": 51.4,
+  "train_rows": 616,
+  "test_rows": 216,
+  "total_rows": 832
+}
