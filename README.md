@@ -98,3 +98,25 @@ What the charts establish:
 ```bash
 python scripts/06_eda.py
 ```
+
+## Feature engineering
+
+`scripts/07_build_features.py` turns matched auction rows into the modelling
+table at `data/processed/model_data.csv` - 832 rows, 18 numeric features plus
+role and origin.
+
+Every feature for an auction in year *Y* is computed from seasons strictly
+earlier than *Y*. Three groups:
+
+- `career_*` - totals and averages over all prior seasons (track record)
+- `recent_*` - the player's last played season (current form)
+- context - role, origin, auction year, seasons since last played
+
+The target is `log(price_cr)`, following the skew finding from the EDA.
+
+There is no age field in any of the source data, so `career_seasons` stands in
+as a career-stage proxy. That limitation carries through to the fairness audit.
+
+```bash
+python scripts/07_build_features.py
+```
