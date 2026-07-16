@@ -120,3 +120,35 @@ as a career-stage proxy. That limitation carries through to the fairness audit.
 ```bash
 python scripts/07_build_features.py
 ```
+
+## Modelling
+
+`scripts/08_models.py` compares five approaches under a **temporal split** -
+train on auctions up to 2023, test on 2024 and 2025. All preprocessing sits
+inside sklearn pipelines so imputation and scaling are fit on the training
+years only.
+
+| Model | MAE (cr) | RMSE (cr) | R2 (log) | Within 2 cr |
+|---|---|---|---|---|
+| Baseline: mean | 4.71 | 7.00 | -0.29 | 40.7% |
+| Baseline: previous price | 4.35 | 6.41 | 0.05 | 40.7% |
+| Ridge | 3.86 | 6.19 | 0.27 | 50.9% |
+| Random Forest | 3.99 | 6.29 | 0.34 | 52.3% |
+| XGBoost | 3.98 | 6.24 | 0.31 | 51.4% |
+
+The learned models clear both baselines by a clear margin on log-space R2 and
+on the share of players priced within 2 crore. Absolute R2 in crore stays near
+zero, which is honest rather than disappointing: a handful of marquee bids
+dominate the squared error and no feature set predicts a bidding war.
+
+Predictions are trained in log space and converted back to crore with a
+smearing correction so the back-transform is not biased downward.
+
+`scripts/11_train_final_model.py` refits XGBoost on all seasons and writes
+`models/model_bundle.joblib` - the full pipeline, the smearing factor, the
+feature order and the held-out metrics - which is what the API loads.
+
+```bash
+python scripts/08_models.py
+python scripts/11_train_final_model.py
+```
