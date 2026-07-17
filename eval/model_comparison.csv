@@ -1,0 +1,6 @@
+,MAE_cr,RMSE_cr,R2_cr,R2_log,within2cr_pct
+Baseline: mean,4.708,7.003,-0.267,-0.291,40.741
+Baseline: previous price,4.346,6.411,-0.062,0.047,40.741
+Linear (Ridge),3.861,6.191,0.01,0.271,50.926
+Random Forest,3.993,6.286,-0.02,0.341,52.315
+XGBoost,3.979,6.237,-0.005,0.309,51.389
