@@ -152,3 +152,40 @@ feature order and the held-out metrics - which is what the API loads.
 python scripts/08_models.py
 python scripts/11_train_final_model.py
 ```
+
+## Explainability - answering RQ1
+
+`scripts/09_evaluate_shap.py` writes the SHAP ranking to
+`eval/feature_importance.csv` and five figures into `eval/`.
+
+The headline: prior-season and career output do carry the signal, but the model
+systematically under-prices the top of the market. Error broken down by price
+tier shows it is accurate for cheap and mid-tier buys and poor on marquee
+names - exactly where reputation and scarcity, not statistics, set the number.
+Ridge coefficients are included as a linear cross-check and agree with SHAP on
+direction, which is reassuring for a tree model on 832 rows.
+
+## Fairness audit - answering RQ2
+
+`scripts/10_fairness_audit.py` audits the model for group bias by origin, role
+and career stage, writing tables and charts into `fairness/`.
+
+The stance taken is to **audit rather than constrain**. In the IPL, overseas
+status is a rule-based price driver - only four overseas players can be in a
+playing eleven, so scarcity is priced in by design. Forcing parity across
+origin would mean building a model that misdescribes the market it is meant to
+explain.
+
+What the audit finds is that the model does not invent demographic bias; it
+mirrors structural features of the real auction. Indian players carry a median
+signed error of -0.8 cr against -1.1 cr for overseas players. The responsible
+use of the model is therefore transparency plus human judgement on marquee and
+edge cases, not a claim that origin and experience are irrelevant.
+
+Main limitation: with no true age data, career length is standing in for career
+stage, so the career-stage slice is weaker evidence than the other two.
+
+```bash
+python scripts/09_evaluate_shap.py
+python scripts/10_fairness_audit.py
+```
