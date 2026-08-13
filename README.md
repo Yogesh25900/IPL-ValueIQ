@@ -189,3 +189,47 @@ stage, so the career-stage slice is weaker evidence than the other two.
 python scripts/09_evaluate_shap.py
 python scripts/10_fairness_audit.py
 ```
+
+## Dashboard
+
+A Flask API serves the trained bundle and the generated figures; a React +
+Tailwind frontend consumes it.
+
+**API** (`backend/app.py`, port 5000)
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/overview` | headline metrics and project summary |
+| `GET /api/feature-meta` | ranges and options for building the prediction form |
+| `GET /api/players` | players for autofilling the form, with actual price |
+| `POST /api/predict` | a feature dict in, a predicted price out |
+| `GET /api/feature-importance` | the SHAP ranking (RQ1) |
+| `GET /api/fairness` | group bias tables (RQ2) |
+| `GET /api/charts/<folder>/<file>` | a generated PNG figure |
+
+**Frontend** (`frontend/`, Vite dev server on port 5173) - pages for the
+overview, interactive prediction, exploratory analysis, insights, the fairness
+audit, methodology and project background.
+
+### Running it
+
+On Windows, `START_DASHBOARD.bat` opens both in separate windows. Otherwise:
+
+```bash
+# terminal 1
+cd backend && python app.py
+
+# terminal 2
+cd frontend && npm install && npm run dev
+```
+
+Then open <http://localhost:5173/>.
+
+The API expects `models/model_bundle.joblib` and the `eda/`, `eval/` and
+`fairness/` figures to exist, so run the pipeline before starting it.
+
+## Project status
+
+All five sprints are complete: data foundation, exploratory analysis, feature
+engineering and modelling, evaluation and fairness, and the dashboard. Branch
+history is preserved under `sprint/*`.
